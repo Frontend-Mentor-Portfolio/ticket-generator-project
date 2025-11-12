@@ -1,0 +1,296 @@
+@import "tailwindcss";
+
+/* Local Font Declarations */
+@font-face {
+  font-family: 'Inconsolata';
+  src: url('./assets/fonts/Inconsolata-VariableFont_wdth,wght.ttf') format('truetype-variations');
+  font-weight: 200 900;
+  font-stretch: 50% 200%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inconsolata';
+  src: url('./assets/fonts/static/Inconsolata-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inconsolata';
+  src: url('./assets/fonts/static/Inconsolata-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inconsolata';
+  src: url('./assets/fonts/static/Inconsolata-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inconsolata';
+  src: url('./assets/fonts/static/Inconsolata-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0B0E1A;
+  color: #FFFFFF;
+  font-family: 'Inconsolata', 'Courier New', monospace;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* Hide IDE browser integration toolbar */
+iframe[title*="send"],
+[class*="send-element"],
+div[style*="z-index: 2147483647"],
+button[aria-label*="Send element"],
+div[role="toolbar"][style*="position: fixed"] {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+@layer components {
+  .background-pattern {
+    position: relative;
+    background-color: #0B0E1A;
+    background-image: 
+      linear-gradient(to right, rgba(74, 79, 107, 0.15) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(74, 79, 107, 0.15) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  .gradient-overlay {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Top-right purple gradient with circles */
+  .gradient-overlay::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 800px;
+    height: 800px;
+    background: 
+      radial-gradient(circle at center, rgba(139, 92, 246, 0.25) 0%, rgba(139, 92, 246, 0.15) 30%, transparent 60%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Bottom-left orange/coral gradient with circles */
+  .gradient-overlay::after {
+    content: '';
+    position: absolute;
+    bottom: -300px;
+    left: -300px;
+    width: 900px;
+    height: 900px;
+    background: 
+      radial-gradient(circle at center, rgba(245, 116, 99, 0.25) 0%, rgba(245, 116, 99, 0.15) 30%, transparent 60%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Decorative circle patterns - top right */
+  .circle-pattern-top {
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 600px;
+    height: 600px;
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .circle-pattern-top::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 500px;
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 50%;
+  }
+
+  .circle-pattern-top::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 350px;
+    height: 350px;
+    border: 1px solid rgba(139, 92, 246, 0.15);
+    border-radius: 50%;
+  }
+
+  /* Decorative circle patterns - bottom left */
+  .circle-pattern-bottom {
+    position: absolute;
+    bottom: -150px;
+    left: -150px;
+    width: 700px;
+    height: 700px;
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .circle-pattern-bottom::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 550px;
+    height: 550px;
+    border: 1px solid rgba(245, 116, 99, 0.2);
+    border-radius: 50%;
+  }
+
+  .circle-pattern-bottom::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    height: 400px;
+    border: 1px solid rgba(245, 116, 99, 0.15);
+    border-radius: 50%;
+  }
+
+  /* Additional decorative elements */
+  .decorative-blur-top {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+    filter: blur(60px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .decorative-blur-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(245, 116, 99, 0.1) 0%, transparent 70%);
+    filter: blur(60px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Squiggly Line Patterns */
+  .squiggly-line-top {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: auto;
+    height: 200px;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0.8;
+  }
+
+  .squiggly-line-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    height: 400px;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0.8;
+  }
+
+  @media (max-width: 768px) {
+    .squiggly-line-top {
+      height: 150px;
+    }
+    
+    .squiggly-line-bottom {
+      height: 300px;
+    }
+  }
+}
+
+@layer utilities {
+  .text-text-primary {
+    color: #FFFFFF;
+  }
+  
+  .text-text-secondary {
+    color: #A3A8C3;
+  }
+  
+  .bg-dark-bg {
+    background-color: #0B0E1A;
+  }
+  
+  .bg-card-bg {
+    background-color: #1E2235;
+  }
+  
+  .bg-input-bg {
+    background-color: #2A2F45;
+  }
+  
+  .border-border-color {
+    border-color: #4A4F6B;
+  }
+  
+  .bg-primary {
+    background-color: #F57463;
+  }
+  
+  .bg-primary-hover {
+    background-color: #F68574;
+  }
+  
+  .text-primary {
+    color: #F57463;
+  }
+  
+  .text-error {
+    color: #F57463;
+  }
+  
+  .border-primary {
+    border-color: #F57463;
+  }
+  
+  .border-error {
+    border-color: #F57463;
+  }
+}

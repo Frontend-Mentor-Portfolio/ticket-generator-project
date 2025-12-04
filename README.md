@@ -25,6 +25,14 @@ A modern, interactive ticket generator application for the Coding Conf 2025 conf
 
 ## Getting Started
 
+## 📸 Screenshots
+
+### Desktop View
+![Desktop View](./design/screenshots/desktop-view.png)
+
+### Mobile View
+![Mobile View](./design/screenshots/mobile-view.png)
+
 ### Prerequisites
 
 - Node.js (v18 or higher)
